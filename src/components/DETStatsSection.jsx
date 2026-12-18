@@ -2,7 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Clock3, Globe2, GraduationCap, Wallet } from "lucide-react";
 import "./DETStatsSection.css";
 
-const longestCountDuration = 1650;
+const longestCountDuration = 2000;
+const countRuns = 2;
+const countCycleDuration = longestCountDuration + 900;
+const countSequenceDuration = (countRuns - 1) * countCycleDuration + longestCountDuration;
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+// Preserve count progress when navigating away and back on this page load.
+let countPlaybackElapsed = 0;
 
 const acceptingUniversities = [
   ["Yale University", "United States"],
@@ -13,40 +20,75 @@ const acceptingUniversities = [
 
 function useCountUp() {
   const gridRef = useRef(null);
-  const [elapsed, setElapsed] = useState(0);
-  const [animate, setAnimate] = useState(true);
+  const [elapsed, setElapsed] = useState(() => Math.min(countPlaybackElapsed % countCycleDuration, longestCountDuration));
+  const [animate, setAnimate] = useState(() =>
+    Boolean(window.IntersectionObserver) && !window.matchMedia(reducedMotionQuery).matches,
+  );
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) {
-      setAnimate(false);
-      return;
+    if (!window.IntersectionObserver || countPlaybackElapsed >= countSequenceDuration) return;
+
+    const motionPreference = window.matchMedia(reducedMotionQuery);
+    const visibilityThreshold = 0.15;
+    let inView = false;
+    let frameId;
+    let previousFrameTime;
+
+    function pause() {
+      if (frameId !== undefined) cancelAnimationFrame(frameId);
+      frameId = undefined;
+      previousFrameTime = undefined;
     }
 
-    let frame;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
+    function tick(now) {
+      if (previousFrameTime !== undefined) {
+        countPlaybackElapsed = Math.min(countPlaybackElapsed + now - previousFrameTime, countSequenceDuration);
+        setElapsed(Math.min(countPlaybackElapsed % countCycleDuration, longestCountDuration));
+      }
+      previousFrameTime = now;
 
-      const start = performance.now();
-      const tick = (now) => {
-        const elapsed = now - start;
-        setElapsed(elapsed);
-        if (elapsed < longestCountDuration) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    });
+      if (countPlaybackElapsed < countSequenceDuration) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        pause();
+        observer.disconnect();
+      }
+    }
+
+    function syncPlayback() {
+      if (!inView || document.hidden || motionPreference.matches || countPlaybackElapsed >= countSequenceDuration) {
+        pause();
+      } else if (frameId === undefined) {
+        frameId = requestAnimationFrame(tick);
+      }
+    }
+
+    function syncMotionPreference() {
+      setAnimate(!motionPreference.matches);
+      syncPlayback();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold;
+      syncPlayback();
+    }, { threshold: visibilityThreshold });
 
     observer.observe(gridRef.current);
+    document.addEventListener("visibilitychange", syncPlayback);
+    motionPreference.addEventListener("change", syncMotionPreference);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      motionPreference.removeEventListener("change", syncMotionPreference);
+      pause();
     };
   }, []);
 
   return { gridRef, elapsed, animate };
 }
 
-function StatCard({ icon: Icon, value, duration, timing, suffix = "", unit, label, tone, children }) {
+function StatCard({ icon, value, duration, timing, suffix = "", unit, label, tone, children }) {
+  const Icon = icon;
   const progress = timing.animate ? Math.min(timing.elapsed / duration, 1) : 1;
   const eased = progress * progress * (3 - 2 * progress);
   const count = progress < 1 ? Math.floor(value * eased) : value;
@@ -90,8 +132,8 @@ export default function DETStatsSection() {
         </div>
 
         <div ref={gridRef} className="det-stats-grid">
-          <StatCard icon={Wallet} value={70} duration={950} timing={timing} unit="USD" label="Test fee" tone="mint" />
-          <StatCard icon={Clock3} value={48} duration={700} timing={timing} unit="hrs" label="Official results" tone="blue" />
+          <StatCard icon={Wallet} value={70} duration={1150} timing={timing} unit="USD" label="Test fee" tone="mint" />
+          <StatCard icon={Clock3} value={48} duration={850} timing={timing} unit="hrs" label="Official results" tone="blue" />
           <StatCard icon={GraduationCap} value={7000} duration={longestCountDuration} timing={timing} suffix="+" label="Institutions worldwide" tone="dark">
             <div className="det-stat__details">
               <p className="det-stat__detail-heading">Universities accepting DET</p>
@@ -108,7 +150,7 @@ export default function DETStatsSection() {
               </a>
             </div>
           </StatCard>
-          <StatCard icon={Globe2} value={150} duration={1200} timing={timing} suffix="+" label="Countries and regions" tone="globe">
+          <StatCard icon={Globe2} value={150} duration={1450} timing={timing} suffix="+" label="Countries and regions" tone="globe">
             <p className="det-stat__globe-copy">DET scores are recognized around the world.</p>
             <Globe2 className="det-stat__globe" strokeWidth={0.75} aria-hidden="true" />
           </StatCard>

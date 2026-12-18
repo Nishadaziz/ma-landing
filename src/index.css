@@ -28,6 +28,81 @@ body {
 
 /* ---------------- TEXT / ENTRANCE ANIMATIONS ---------------- */
 
+.hero-headline-cursor {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-headline-typing {
+    animation: heroHeadlineCursorBlink 600ms step-end infinite;
+  }
+
+  .hero-headline-typing .hero-headline-letter {
+    animation: heroTextFadeIn 120ms ease-out both;
+  }
+
+  .hero-headline-cursor {
+    display: inline;
+    position: relative;
+  }
+
+  .hero-headline-cursor::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 0.055em;
+    height: 0.82em;
+    border-radius: 999px;
+    background-color: currentColor;
+    content: "";
+    opacity: var(--hero-cursor-opacity, 1);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .hero-intro-pending .hero-intro-subheadline {
+    opacity: 0;
+  }
+
+  .hero-intro-revealed .hero-intro-subheadline {
+    animation: heroTextFadeIn 480ms ease-out 120ms both;
+  }
+
+  .hero-intro-actions {
+    visibility: hidden;
+  }
+
+  .hero-intro-revealed .hero-intro-actions {
+    animation:
+      heroTextFadeIn 480ms ease-out 220ms both,
+      heroActionsShow 0s 220ms forwards;
+  }
+}
+
+@keyframes heroTextFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroActionsShow {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes heroHeadlineCursorBlink {
+  0%, 100% {
+    --hero-cursor-opacity: 1;
+  }
+  70% {
+    --hero-cursor-opacity: 0;
+  }
+}
+
 @keyframes subtitleFadeUp {
   from {
     opacity: 0;

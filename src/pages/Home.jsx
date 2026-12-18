@@ -1,5 +1,6 @@
 import HeroSection from "../components/HeroSection";
 import DETStatsSection from "../components/DETStatsSection";
+import PracticePlatformShowcase from "../components/PracticePlatformShowcase";
 import DETServicesSection from "../components/DETServicesSection";
 import BookCTASection from "../components/BookCTASection";
 import SEO from "../components/seo/SEO";
@@ -20,6 +21,7 @@ export default function Home() {
 
       {/* TRUST STATS */}
       <DETStatsSection />
+      <PracticePlatformShowcase />
 
       {/* SEO INTRO */}
       <section className="mx-auto max-w-[900px] px-4 py-16 text-center">
