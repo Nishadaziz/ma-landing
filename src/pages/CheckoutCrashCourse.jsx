@@ -5,13 +5,13 @@ import SEO from "../components/seo/SEO";
 import { supabase } from "../lib/supabase";
 import { createEnrollment } from "../features/enrollments/api/createEnrollment";
 import { resolveCoupon } from "../data/coupons";
+import { crashCourseFee as COURSE_FEE } from "../components/program15days/program15DaysData";
 import {
   trackInitiateCheckout,
   trackCustomEvent,
 } from "../lib/facebookPixel";
 
 const PAYMENT_NUMBER = "01623978532";
-const COURSE_FEE = 4500;
 const COURSE_NAME = "Duolingo 15 days crash course";
 const COURSE_SLUG = "duolingo-15-days-crash-course";
 const PAYMENT_ACCENT = "#6d7f9a";

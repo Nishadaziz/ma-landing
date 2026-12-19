@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import det21days from "../assets/det21days.webp";
-import det3months from "../assets/det3months.webp";
+import oneMonthCard from "../assets/det-one-month-card.webp";
+import guidedPrepCard from "../assets/det-guided-preparation-card.webp";
 
 function ServiceCard({
   imageSrc,
@@ -85,7 +85,7 @@ export default function DETServicesSection() {
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           {/* 1 Month Course */}
           <ServiceCard
-            imageSrc={det21days}
+            imageSrc={oneMonthCard}
             badge="1 Month"
             title="1 Month Program"
             desc="A focused plan for fast improvement — ideal if you have a deadline soon."
@@ -101,7 +101,7 @@ export default function DETServicesSection() {
 
           {/* DET Guided Preparation */}
           <ServiceCard
-            imageSrc={det3months}
+            imageSrc={guidedPrepCard}
             badge="Guided Prep"
             title="DET Guided Preparation"
             desc="A complete skill-building program — best for strong score improvement, covering every DET topic."

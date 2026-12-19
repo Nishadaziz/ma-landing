@@ -1,6 +1,11 @@
 import { students, syllabusGroups } from "../program21days/program21DaysData";
 
 export { students, syllabusGroups };
+export const crashCourseRegularFee = 5500;
+export const crashCourseFee = 2800;
+export const crashCourseDiscountPercent = Math.round(
+  ((crashCourseRegularFee - crashCourseFee) / crashCourseRegularFee) * 100,
+);
 
 export const faqs = [
   {
@@ -13,7 +18,7 @@ export const faqs = [
   },
   {
     q: "কোর্স ফি কত এবং কবে থেকে ক্লাস শুরু হবে?",
-    a: "কোর্স ফি ৳৪,৫০০ (নিয়মিত ফি ৳৫,৫০০)। প্রতি মাসের ৬, ১৩, ২১ এবং ২৯ তারিখে (রাত ৯:০০ টায়) নতুন ব্যাচ শুরু হয়। ঠিক পরবর্তী ব্যাচের তারিখ এই পেজের উপরে countdown-এ দেখতে পাবেন। Seats limited, তাই তাড়াতাড়ি enroll করার পরামর্শ দেওয়া হচ্ছে।",
+    a: `কোর্স ফি ৳${crashCourseFee.toLocaleString("bn-BD")} (নিয়মিত ফি ৳${crashCourseRegularFee.toLocaleString("bn-BD")})। প্রতি মাসের ৬, ১৩, ২১ এবং ২৯ তারিখে (রাত ৯:০০ টায়) নতুন ব্যাচ শুরু হয়। ঠিক পরবর্তী ব্যাচের তারিখ এই পেজের উপরে countdown-এ দেখতে পাবেন। Seats limited, তাই তাড়াতাড়ি enroll করার পরামর্শ দেওয়া হচ্ছে।`,
   },
   {
     q: "কোর্সে কী কী করানো হবে?",

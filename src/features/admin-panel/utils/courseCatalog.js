@@ -1,3 +1,5 @@
+import { crashCourseFee } from "../../../components/program15days/program15DaysData";
+
 /**
  * The courses staff can pick when writing a manual invoice. Prices mirror
  * the live checkout pages so the invoice total auto-fills correctly; courses
@@ -13,7 +15,7 @@
  */
 export const COURSE_CATALOG = [
   { id: "det-guided-preparation", label: "DET Guided Preparation", price: 5000 },
-  { id: "duolingo-15-days-crash-course", label: "Duolingo 15 Days Crash Course", price: 4500 },
+  { id: "duolingo-15-days-crash-course", label: "Duolingo 15 Days Crash Course", price: crashCourseFee },
   { id: "duolingo-one-month", label: "Duolingo 1 Month Preparation", price: 4999 },
   { id: "ielts-complete", label: "Complete IELTS Preparation", price: 9500 },
   { id: "ielts-reading-listening", label: "IELTS Reading & Listening Combined", price: 2000 },

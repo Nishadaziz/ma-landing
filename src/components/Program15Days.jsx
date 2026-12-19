@@ -15,7 +15,14 @@ import {
 import SEO from "./seo/SEO";
 import Program15DaysHero from "./program15days/Program15DaysHero";
 import Program15DaysWishlist from "./program15days/Program15DaysWishlist";
-import { students, faqs, syllabusGroups } from "./program15days/program15DaysData";
+import {
+  crashCourseDiscountPercent,
+  crashCourseFee,
+  crashCourseRegularFee,
+  students,
+  faqs,
+  syllabusGroups,
+} from "./program15days/program15DaysData";
 import {
   getNextBatchDate,
   loadBatchSchedule,
@@ -32,6 +39,9 @@ import { supabase } from "../lib/supabase";
 
 import canadaPlane from "../assets/program21days/canada-plane.png";
 import testCheck from "../assets/program21days/test-check.png";
+
+const portalFee = 1490;
+const formatTaka = (amount) => `৳${amount.toLocaleString("en-US")}`;
 
 /* ---------------- SYLLABUS DRAWER ---------------- */
 
@@ -329,16 +339,36 @@ export default function Program15Days() {
               delay="[animation-delay:360ms]"
             />
             <InfoCard
-              icon={<Sparkles className="h-5 w-5 md:h-6 md:w-6" />}
-              title="Course Fee"
-              value="৳4,500"
-              subtext={
-                <span className="block text-xs font-semibold text-slate-500 line-through">
-                  ৳5,500
-                </span>
+              icon={<Sparkles aria-hidden="true" className="h-5 w-5 md:h-6 md:w-6" />}
+              title="Total Fee"
+              value={
+                <div id="crash-course-fees" className="w-full scroll-mt-24 md:w-56">
+                  <p className="text-3xl font-black tracking-tight tabular-nums text-emerald-950 md:text-4xl">
+                    {formatTaka(crashCourseFee + portalFee)}
+                  </p>
+                  <dl className="mt-3 divide-y divide-emerald-100 rounded-xl border border-emerald-100 bg-white/80 px-2.5 text-left text-sm leading-5">
+                    <div className="flex items-start justify-between gap-2 py-2.5 motion-safe:animate-[fadeUpSoft_0.45s_ease-out_0.55s_both]">
+                      <dt className="font-medium text-slate-600">Course fee</dt>
+                      <dd className="text-right tabular-nums">
+                        <span className="block font-bold text-slate-900">{formatTaka(crashCourseFee)}</span>
+                        <s className="block text-xs font-medium text-slate-500">
+                          <span className="sr-only">Regular course fee </span>
+                          {formatTaka(crashCourseRegularFee)}
+                        </s>
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-2 py-2.5 motion-safe:animate-[fadeUpSoft_0.45s_ease-out_0.64s_both]">
+                      <dt className="font-medium text-slate-600">Portal fee</dt>
+                      <dd className="font-bold tabular-nums text-slate-900">{formatTaka(portalFee)}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-2 text-xs font-semibold leading-4 text-emerald-800">
+                    {crashCourseDiscountPercent}% off the course fee
+                  </p>
+                </div>
               }
               delay="[animation-delay:480ms]"
-              className="hover:bg-emerald-100/30"
+              className="motion-reduce:animate-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             />
           </div>
         </section>
