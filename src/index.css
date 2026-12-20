@@ -335,6 +335,16 @@ body {
   animation: countdownShimmer 3.2s ease-in-out infinite;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .forward-arrow {
+    transition: translate 160ms ease-out;
+  }
+
+  :is(a, button, .fee-details-card):hover .forward-arrow {
+    translate: 0.2rem 0;
+  }
+}
+
 .countdown-aurora {
   animation: countdownAurora 7s ease-in-out infinite;
 }

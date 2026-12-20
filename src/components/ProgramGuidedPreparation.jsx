@@ -8,10 +8,10 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
   Target,
   TrendingUp,
 } from "lucide-react";
+import ForwardArrow from "./shared/ForwardArrow";
 import SEO from "./seo/SEO";
 import { students, faqs } from "./program3months/program3MonthsData";
 import { InfoCard, FAQItem, TestimonialSlide } from "./program21days/Program21DaysParts";
@@ -241,7 +241,7 @@ export default function ProgramGuidedPreparation() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-slate-800"
               >
                 Enroll Now
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
             </div>
           </div>
@@ -397,7 +397,7 @@ export default function ProgramGuidedPreparation() {
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-100"
               >
                 Enroll Now
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
             </div>
           </div>

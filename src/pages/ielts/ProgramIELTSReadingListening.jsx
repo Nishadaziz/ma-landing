@@ -3,12 +3,12 @@ import {
   BookOpen,
   Headphones,
   CheckCircle2,
-  ArrowRight,
   Sparkles,
   Clock3,
   Target,
   Repeat,
 } from "lucide-react";
+import ForwardArrow from "../../components/shared/ForwardArrow";
 import SEO from "../../components/seo/SEO";
 import { WhatsAppIcon } from "../../components/shared/WhatsAppCTA";
 import { buildWhatsappLink } from "../../lib/whatsapp";
@@ -123,7 +123,7 @@ export default function ProgramIELTSReadingListening() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300"
               >
                 Enroll Now
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
 
               <a
@@ -282,7 +282,7 @@ export default function ProgramIELTSReadingListening() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-slate-800"
           >
             Enroll Now
-            <ArrowRight className="h-4 w-4" />
+            <ForwardArrow />
           </Link>
 
           <a

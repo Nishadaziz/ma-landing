@@ -10,8 +10,8 @@ import {
   CheckCircle2,
   Sparkles,
   ChevronDown,
-  ArrowRight,
 } from "lucide-react";
+import ForwardArrow from "./shared/ForwardArrow";
 import SEO from "./seo/SEO";
 import Program21DaysHero from "./program21days/Program21DaysHero";
 import { students, faqs, syllabusGroups } from "./program21days/program21DaysData";
@@ -534,7 +534,7 @@ export default function Program21Days() {
                   className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-100"
                 >
                   Enroll Now
-                  <ArrowRight className="h-4 w-4" />
+                  <ForwardArrow />
                 </Link>
               </div>
             </div>

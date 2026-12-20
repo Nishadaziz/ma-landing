@@ -15,6 +15,7 @@ import {
   Globe,
   MessageCircle,
 } from "lucide-react";
+import ForwardArrow from "../../components/shared/ForwardArrow";
 import SEO from "../../components/seo/SEO";
 import { WhatsAppButton } from "../../components/shared/WhatsAppCTA";
 import { buildWhatsappLink } from "../../lib/whatsapp";
@@ -113,7 +114,7 @@ function BatchCountdown() {
           className="inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300"
         >
           Enroll Now
-          <ArrowRight className="h-4 w-4" />
+          <ForwardArrow />
         </Link>
       </div>
     </section>
@@ -743,7 +744,7 @@ export default function ProgramIELTSComplete() {
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300"
               >
                 Enroll in the Upcoming Batch
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
 
               <div className="col-span-2 sm:w-64">

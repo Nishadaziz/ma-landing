@@ -7,11 +7,11 @@ import {
   useState,
 } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import ForwardArrow from "./shared/ForwardArrow";
 import {
   X,
   Mail,
   ChevronDown,
-  ChevronRight,
   LogOut,
   Menu,
   BookOpen,
@@ -765,10 +765,7 @@ function ProgramsDesktopItem({
                                 {group.label}
                               </p>
                               {group.children ? (
-                                <ChevronRight
-                                  size={16}
-                                  className="text-slate-400"
-                                />
+                                <ForwardArrow className="size-4 text-slate-400" />
                               ) : null}
                             </div>
                             <p className="mt-1 text-xs leading-relaxed text-slate-500">
@@ -838,7 +835,7 @@ function ProgramsDesktopItem({
                       className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
                     >
                       Explore {activeGroup.label}
-                      <ChevronRight size={14} />
+                      <ForwardArrow className="size-3.5" />
                     </Link>
                   </div>
                 )}

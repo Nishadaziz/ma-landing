@@ -6,8 +6,8 @@ import {
   Phone,
   Mail,
   CheckCircle2,
-  ArrowRight,
 } from "lucide-react";
+import ForwardArrow from "../components/shared/ForwardArrow";
 import SEO from "../components/seo/SEO";
 import { WhatsAppButton } from "../components/shared/WhatsAppCTA";
 import { buildWhatsappLink } from "../lib/whatsapp";
@@ -513,7 +513,7 @@ export default function BookTest() {
                 className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-slate-800"
               >
                 Submit Booking
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </button>
 
               <div className="w-full sm:w-64">

@@ -10,8 +10,10 @@ import {
   CheckCircle2,
   Sparkles,
   ChevronDown,
-  ArrowRight,
+  Wallet,
+  X,
 } from "lucide-react";
+import ForwardArrow from "./shared/ForwardArrow";
 import SEO from "./seo/SEO";
 import Program15DaysHero from "./program15days/Program15DaysHero";
 import Program15DaysWishlist from "./program15days/Program15DaysWishlist";
@@ -39,8 +41,13 @@ import { supabase } from "../lib/supabase";
 
 import canadaPlane from "../assets/program21days/canada-plane.png";
 import testCheck from "../assets/program21days/test-check.png";
+import specialOffer from "../assets/program15days/special-offer.png";
 
+const portalRegularFee = 1990;
 const portalFee = 1490;
+const portalSavings = portalRegularFee - portalFee;
+const totalFee = crashCourseFee + portalFee;
+const regularTotalFee = crashCourseRegularFee + portalRegularFee;
 const formatTaka = (amount) => `৳${amount.toLocaleString("en-US")}`;
 
 /* ---------------- SYLLABUS DRAWER ---------------- */
@@ -172,6 +179,52 @@ function getTimeLeft(targetDate) {
   };
 }
 
+function PricingCountdown({ timeLeft, className = "" }) {
+  const units = [
+    { label: "Days", value: timeLeft.days },
+    { label: "Hrs", value: timeLeft.hours },
+    { label: "Mins", value: timeLeft.minutes },
+    { label: "Secs", value: timeLeft.seconds },
+  ];
+
+  return (
+    <div className={`min-w-0 rounded-xl border border-slate-200 bg-white/80 p-2 text-left ${className}`}>
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <p className="min-w-0 text-xs leading-4 font-semibold text-slate-800">
+          Grab the special pricing in
+        </p>
+        <span className="pointer-events-none relative isolate aspect-[4/3] w-14 shrink-0 overflow-hidden mix-blend-multiply lg:w-[4.5rem]">
+          <img
+            src={specialOffer}
+            alt="Special offer"
+            width={740}
+            height={740}
+            className="absolute left-1/2 top-1/2 h-auto w-[154%] max-w-none -translate-x-1/2 -translate-y-1/2"
+          />
+          <span aria-hidden="true" className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/70 to-transparent mix-blend-soft-light motion-safe:animate-[countdownShimmer_3.2s_ease-in-out_infinite]" />
+        </span>
+      </div>
+
+      {timeLeft.expired ? (
+        <p className="mt-2 text-xs text-slate-600">Batch has started. Enroll for the next available seat.</p>
+      ) : (
+        <div
+          role="timer"
+          aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, and ${timeLeft.seconds} seconds until the next batch`}
+          className="mt-1.5 grid grid-cols-4 gap-1 text-center"
+        >
+          {units.map(({ label, value }) => (
+            <div key={label} aria-hidden="true" className="flex items-baseline justify-center gap-0.5 rounded-md bg-slate-100 px-0.5 py-1 sm:block">
+              <span className="block text-sm font-bold tabular-nums text-slate-900">{String(value).padStart(2, "0")}</span>
+              <span className="block text-[10px] font-medium leading-none text-slate-600">{label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- MAIN COMPONENT ---------------- */
 
 export default function Program15Days() {
@@ -193,6 +246,8 @@ export default function Program15Days() {
   const [openedFaqs, setOpenedFaqs] = useState([0]);
   const syllabusRef = useRef(null);
   const [autoSyllabusTriggered, setAutoSyllabusTriggered] = useState(false);
+  const pricingDialogRef = useRef(null);
+  const batchDateLabel = formatBatchDateTime(batchDate);
 
   useEffect(() => {
     let active = true;
@@ -306,11 +361,11 @@ export default function Program15Days() {
       <div className="mx-auto max-w-[1150px] px-4 pb-24 pt-5 md:pb-12 md:pt-10">
         <Program15DaysHero
           timeLeft={timeLeft}
-          batchDateLabel={formatBatchDateTime(batchDate)}
+          batchDateLabel={batchDateLabel}
         />
 
         <section className="mt-8">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <InfoCard
               icon={<CalendarDays className="h-5 w-5 md:h-6 md:w-6" />}
               title="Class Start"
@@ -330,7 +385,6 @@ export default function Program15Days() {
               subtext="Intensive crash course"
               delay="[animation-delay:240ms]"
             />
-            <div className="hidden lg:block" />
             <InfoCard
               icon={<Clock3 className="h-5 w-5 md:h-6 md:w-6" />}
               title="Class Time"
@@ -338,38 +392,60 @@ export default function Program15Days() {
               subtext="Online live classes"
               delay="[animation-delay:360ms]"
             />
-            <InfoCard
-              icon={<Sparkles aria-hidden="true" className="h-5 w-5 md:h-6 md:w-6" />}
-              title="Total Fee"
-              value={
-                <div id="crash-course-fees" className="w-full scroll-mt-24 md:w-56">
-                  <p className="text-3xl font-black tracking-tight tabular-nums text-emerald-950 md:text-4xl">
-                    {formatTaka(crashCourseFee + portalFee)}
-                  </p>
-                  <dl className="mt-3 divide-y divide-emerald-100 rounded-xl border border-emerald-100 bg-white/80 px-2.5 text-left text-sm leading-5">
-                    <div className="flex items-start justify-between gap-2 py-2.5 motion-safe:animate-[fadeUpSoft_0.45s_ease-out_0.55s_both]">
-                      <dt className="font-medium text-slate-600">Course fee</dt>
-                      <dd className="text-right tabular-nums">
-                        <span className="block font-bold text-slate-900">{formatTaka(crashCourseFee)}</span>
-                        <s className="block text-xs font-medium text-slate-500">
-                          <span className="sr-only">Regular course fee </span>
-                          {formatTaka(crashCourseRegularFee)}
-                        </s>
-                      </dd>
-                    </div>
-                    <div className="flex items-start justify-between gap-2 py-2.5 motion-safe:animate-[fadeUpSoft_0.45s_ease-out_0.64s_both]">
-                      <dt className="font-medium text-slate-600">Portal fee</dt>
-                      <dd className="font-bold tabular-nums text-slate-900">{formatTaka(portalFee)}</dd>
-                    </div>
-                  </dl>
-                  <p className="mt-2 text-xs font-semibold leading-4 text-emerald-800">
-                    {crashCourseDiscountPercent}% off the course fee
-                  </p>
+            <div
+              id="crash-course-fees"
+              className="fee-details-card group relative grid scroll-mt-24 grid-cols-[minmax(6rem,0.85fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-2 self-start rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-4 shadow-xl hover:border-emerald-300 motion-safe:transition motion-safe:hover:-translate-y-1 sm:grid-cols-[minmax(7.5rem,0.75fr)_minmax(0,1fr)_minmax(0,1fr)] md:col-span-2 md:self-stretch lg:gap-x-5 lg:p-5"
+            >
+              <div className="min-w-0">
+                <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-700">
+                  <Wallet aria-hidden="true" className="size-4 shrink-0 text-emerald-700" strokeWidth={1.75} />
+                  Total Fee
+                </h3>
+                <p className="mt-1 text-2xl font-black tracking-tight tabular-nums text-emerald-950 lg:text-3xl">
+                  {formatTaka(totalFee)}
+                </p>
+                <span aria-hidden="true" className="mt-1.5 inline-flex items-center gap-0.5 text-xs font-semibold text-slate-700 group-hover:text-emerald-800">
+                  View fee details
+                  <ForwardArrow className="size-3.5" />
+                </span>
+              </div>
+              <dl className="min-w-0 divide-y divide-slate-200 text-xs leading-4 sm:text-sm">
+                <div className="flex items-end justify-between gap-1 pb-1.5 pt-4">
+                  <dt className="font-medium text-slate-700">
+                    Course fee
+                    <span className="block text-xs text-slate-600">{crashCourseDiscountPercent}% off</span>
+                  </dt>
+                  <dd className="text-right tabular-nums">
+                    <span className="block font-bold text-slate-900">{formatTaka(crashCourseFee)}</span>
+                    <s className="block text-xs text-slate-500">
+                      <span className="sr-only">Regular course fee </span>
+                      {formatTaka(crashCourseRegularFee)}
+                    </s>
+                  </dd>
                 </div>
-              }
-              delay="[animation-delay:480ms]"
-              className="motion-reduce:animate-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            />
+                <div className="flex items-start justify-between gap-1 pt-1.5">
+                  <dt className="font-medium text-slate-700">
+                    Portal fee
+                    <span className="block text-xs text-slate-600">Save {formatTaka(portalSavings)}</span>
+                  </dt>
+                  <dd className="text-right tabular-nums">
+                    <span className="block font-bold text-slate-900">{formatTaka(portalFee)}</span>
+                    <s className="block text-xs text-slate-500">
+                      <span className="sr-only">Regular portal fee </span>
+                      {formatTaka(portalRegularFee)}
+                    </s>
+                  </dd>
+                </div>
+              </dl>
+              <PricingCountdown timeLeft={timeLeft} className="col-span-2 sm:col-span-1" />
+              <button
+                type="button"
+                aria-label="View total fee details"
+                aria-haspopup="dialog"
+                onClick={() => pricingDialogRef.current?.showModal()}
+                className="absolute inset-0 z-10 cursor-pointer rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-emerald-700"
+              />
+            </div>
           </div>
         </section>
 
@@ -563,7 +639,7 @@ export default function Program15Days() {
                 আপনি দ্রুত score improve করতে চান, তাহলে আজই enroll করুন for
                 the next batch starting on{" "}
                 <span className="font-bold text-white">
-                  {formatBatchDateTime(batchDate)}
+                  {batchDateLabel}
                 </span>
                 .
               </p>
@@ -574,7 +650,7 @@ export default function Program15Days() {
                   className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-100"
                 >
                   Enroll Now
-                  <ArrowRight className="h-4 w-4" />
+                  <ForwardArrow />
                 </Link>
               </div>
             </div>
@@ -603,6 +679,73 @@ export default function Program15Days() {
           </div>
         </section>
       </div>
+
+      <dialog
+        ref={pricingDialogRef}
+        aria-labelledby="crash-course-pricing-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-3xl border border-emerald-100 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/50 motion-safe:open:animate-[fadeInUp_0.3s_ease-out_both]"
+      >
+        <div className="p-5 sm:p-8">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="crash-course-pricing-title" className="text-xl font-bold text-slate-900 sm:text-3xl">
+                15-Day Crash Course Pricing
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">Current prices include limited-time discounts.</p>
+            </div>
+            <button
+              type="button"
+              autoFocus
+              aria-label="Close fee details"
+              onClick={() => pricingDialogRef.current?.close()}
+              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </button>
+          </div>
+          <table className="mt-5 w-full border-collapse text-sm tabular-nums sm:mt-7 sm:text-base">
+            <thead className="border-b border-slate-200 text-xs text-slate-600 sm:text-sm">
+              <tr>
+                <th scope="col" className="py-2 text-left font-semibold">Fee</th>
+                <th scope="col" className="py-2 pl-2 text-right font-semibold">Regular</th>
+                <th scope="col" className="py-2 pl-2 text-right font-semibold">Current</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <th scope="row" className="py-3 text-left font-semibold">
+                  Course fee
+                  <span className="block text-xs text-slate-600">{crashCourseDiscountPercent}% off</span>
+                </th>
+                <td className="py-3 pl-2 text-right text-slate-600"><s>{formatTaka(crashCourseRegularFee)}</s></td>
+                <td className="py-3 pl-2 text-right font-bold">{formatTaka(crashCourseFee)}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 text-left font-semibold">
+                  Portal fee
+                  <span className="block text-xs text-slate-600">Save {formatTaka(portalSavings)}</span>
+                </th>
+                <td className="py-3 pl-2 text-right text-slate-600"><s>{formatTaka(portalRegularFee)}</s></td>
+                <td className="py-3 pl-2 text-right font-bold">{formatTaka(portalFee)}</td>
+              </tr>
+            </tbody>
+            <tfoot className="border-t border-emerald-200 bg-emerald-50 text-emerald-950">
+              <tr>
+                <th scope="row" className="py-3 pl-2 text-left font-extrabold sm:pl-3">
+                  Total
+                  <span className="block text-xs font-semibold">Save {formatTaka(regularTotalFee - totalFee)}</span>
+                </th>
+                <td className="py-3 pl-2 text-right"><s>{formatTaka(regularTotalFee)}</s></td>
+                <td className="py-3 pl-2 text-right text-lg font-black sm:text-xl">{formatTaka(totalFee)}</td>
+              </tr>
+            </tfoot>
+          </table>
+          <PricingCountdown timeLeft={timeLeft} className="mt-4" />
+        </div>
+      </dialog>
 
       <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-10px_30px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-[1150px] gap-3">

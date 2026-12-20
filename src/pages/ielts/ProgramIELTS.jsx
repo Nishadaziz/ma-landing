@@ -7,9 +7,9 @@ import {
   Award,
   Users,
   CalendarDays,
-  ArrowRight,
   Layers,
 } from "lucide-react";
+import ForwardArrow from "../../components/shared/ForwardArrow";
 import SEO from "../../components/seo/SEO";
 import { MODULE_ACCENTS } from "./ieltsHelpers";
 
@@ -132,7 +132,7 @@ export default function ProgramIELTS() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300"
               >
                 View Details
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
             </div>
           </article>
@@ -180,7 +180,7 @@ export default function ProgramIELTS() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300"
               >
                 View Details
-                <ArrowRight className="h-4 w-4" />
+                <ForwardArrow />
               </Link>
             </div>
           </article>
